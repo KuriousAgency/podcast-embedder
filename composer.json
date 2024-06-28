@@ -2,7 +2,7 @@
 	"name": "kuriousagency/podcast-embedder",
 	"description": "Podcast fieldtype",
 	"type": "craft-plugin",
-	"version": "0.0.4",
+	"version": "2.0.0",
 	"keywords": [
 		"craft",
 		"cms",
@@ -18,7 +18,7 @@
 		}
 	],
 	"require": {
-		"craftcms/cms": "^3.0.0-RC1",
+		"craftcms/cms": "^4.0.0",
 		"embed/embed": "^3.3"
 	},
 	"autoload": {

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Podcast Embedder plugin for Craft CMS 3.x
  *
@@ -25,39 +26,41 @@ use Embed\Embed;
  */
 class PodcastEmbedderService extends Component
 {
-    // Public Methods
-    // =========================================================================
+	// Public Methods
+	// =========================================================================
 
-    public function getInfo($url, $params=[])
-    {
-        $info = Embed::create($url, [
-            'choose_bigger_image' => true,
-            'parameters' => [],
+	public function getInfo($url, $params = [])
+	{
+		$info = Embed::create($url, [
+			'choose_bigger_image' => true,
+			'parameters' => [],
 		]);
 
-		$this->{strtolower($info->providerName).'Format'}($info, $params);
-		
+		$this->{strtolower($info->providerName) . 'Format'}($info, $params);
+
 		return $info;
 	}
 
-	public function podbeanFormat(&$info, $params=[])
+	public function podbeanFormat(&$info, $params = []): void
 	{
 		$url = $info->url;
 		preg_match('%(?:podbean.com\/media\/share\/pb-)(.+)%i', $url, $match);
 		if (!count($match)) {
 			return;
 		}
+
 		$info->id = $match[1];
 
-		$url = "https://www.podbean.com/media/player/$info->id-pb";
-		
+		$url = "https://www.podbean.com/media/player/" . $info->id . "-pb";
+
 		$query = [
 			'skin' => 1
 		];
 		if (isset($params['query']) && is_array($params['query'])) {
 			$query = array_merge($query, $params['query']);
 		}
-		$url .= '?'.http_build_query($query);
+
+		$url .= '?' . http_build_query($query);
 		unset($params['query']);
 
 		$params = array_merge([
@@ -65,18 +68,20 @@ class PodcastEmbedderService extends Component
 			'allowTransparency' => 1,
 			'width' => '100%',
 		], $params);
+
 		$paramString = '';
-		foreach ($params as $key => $param)
-		{
-			$paramString .= $key."='$param' ";
+
+		foreach ($params as $key => $param) {
+			$paramString .= $key . "='$param' ";
 		}
+
 		$iframe = "<iframe src='$url' $paramString></iframe>";
 
 		$info->embedUrl = $url;
 		$info->code = $iframe;
 	}
 
-	public function libsynFormat(&$info, $params=[])
+	public function libsynFormat(&$info, $params = []): void
 	{
 		//https://oembed.libsyn.com/embed?item_id=4737975
 		$url = $info->url;
@@ -84,9 +89,10 @@ class PodcastEmbedderService extends Component
 		if (!count($match)) {
 			return;
 		}
+
 		$info->id = $match[1];
 
-		$url = "//html5-player.libsyn.com/embed/episode/id/$info->id/";
+		$url = "//html5-player.libsyn.com/embed/episode/id/" . $info->id . "/";
 
 		$query = [
 			'height' => 90,
@@ -98,6 +104,7 @@ class PodcastEmbedderService extends Component
 		if (isset($params['query']) && is_array($params['query'])) {
 			$query = array_merge($query, $params['query']);
 		}
+
 		$url .= http_build_query($query);
 		$url = str_replace('&', '/', $url);
 		$url = str_replace('=', '/', $url);
@@ -109,26 +116,26 @@ class PodcastEmbedderService extends Component
 			'allowTransparency' => 1,
 			'width' => '100%',
 		], $params);
+
 		$paramString = '';
-		foreach ($params as $key => $param)
-		{
+
+		foreach ($params as $key => $param) {
 			$paramString .= $key."='$param' ";
 		}
+
 		$iframe = "<iframe src='$url' $paramString></iframe>";
 
 		$info->embedUrl = $url;
 		$info->code = $iframe;
 	}
 
-	
-
-	public function embed($url, $params=[]) : string
+	public function embed($url, $params = []): string
 	{
 		$info = $this->getInfo($url);
 		return $info->code;
 	}
 
-	public function getEmbedUrl($url, $params=[])
+	public function getEmbedUrl($url, $params = [])
 	{
 		$info = $this->getInfo($url);
 		return $info->embedUrl;
@@ -145,5 +152,4 @@ class PodcastEmbedderService extends Component
 		$info = $this->getInfo($url);
 		return $info->image;
 	}
-
 }

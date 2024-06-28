@@ -46,11 +46,7 @@ class PodcastEmbedder extends Plugin
 
     // Public Properties
     // =========================================================================
-
-    /**
-     * @var string
-     */
-    public $schemaVersion = '0.0.1';
+    public string $schemaVersion = '0.0.1';
 
     // Public Methods
     // =========================================================================
@@ -58,11 +54,11 @@ class PodcastEmbedder extends Plugin
     /**
      * @inheritdoc
      */
-    public function init()
+    public function init(): void
     {
         parent::init();
 		self::$plugin = $this;
-		
+
 		$this->setComponents([
             'service' => PodcastEmbedderService::class,
 		]);
@@ -86,7 +82,7 @@ class PodcastEmbedder extends Plugin
         Event::on(
             Fields::class,
             Fields::EVENT_REGISTER_FIELD_TYPES,
-            function (RegisterComponentTypesEvent $event) {
+            static function (RegisterComponentTypesEvent $event) : void {
                 $event->types[] = PodcastField::class;
             }
         );
@@ -94,7 +90,7 @@ class PodcastEmbedder extends Plugin
         Event::on(
             CraftVariable::class,
             CraftVariable::EVENT_INIT,
-            function (Event $event) {
+            static function (Event $event) : void {
                 /** @var CraftVariable $variable */
                 $variable = $event->sender;
                 $variable->set('podcastEmbedder', PodcastEmbedderVariable::class);
@@ -104,9 +100,7 @@ class PodcastEmbedder extends Plugin
         Event::on(
             Plugins::class,
             Plugins::EVENT_AFTER_INSTALL_PLUGIN,
-            function (PluginEvent $event) {
-                if ($event->plugin === $this) {
-                }
+            static function (PluginEvent $event) : void {
             }
         );
 

@@ -49,11 +49,10 @@ class Podcast extends Field implements PreviewableFieldInterface
     /**
      * @inheritdoc
      */
-    public function rules()
+    public function rules(): array
     {
         $rules = parent::rules();
-        $rules = array_merge($rules, []);
-        return $rules;
+        return array_merge($rules, []);
     }
 
     /**
@@ -67,7 +66,7 @@ class Podcast extends Field implements PreviewableFieldInterface
     /**
      * @inheritdoc
      */
-    public function normalizeValue($value, ElementInterface $element = null)
+    public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         return $value;
     }
@@ -75,7 +74,7 @@ class Podcast extends Field implements PreviewableFieldInterface
     /**
      * @inheritdoc
      */
-    public function serializeValue($value, ElementInterface $element = null)
+    public function serializeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         return parent::serializeValue($value, $element);
     }
@@ -83,7 +82,7 @@ class Podcast extends Field implements PreviewableFieldInterface
     /**
      * @inheritdoc
      */
-    public function getSettingsHtml()
+    public function getSettingsHtml(): ?string
     {
         // Render the settings template
         return Craft::$app->getView()->renderTemplate(
@@ -97,7 +96,7 @@ class Podcast extends Field implements PreviewableFieldInterface
     /**
      * @inheritdoc
      */
-    public function getInputHtml($value, ElementInterface $element = null): string
+    public function getInputHtml(mixed $value, ?ElementInterface $element = null): string
     {
         // Register our asset bundle
         Craft::$app->getView()->registerAssetBundle(PodcastFieldAsset::class);
@@ -120,7 +119,7 @@ class Podcast extends Field implements PreviewableFieldInterface
             'endpointUrl' => UrlHelper::actionUrl('podcast-embedder/podcast/parse'),
             ];
         $jsonVars = Json::encode($jsonVars);
-        Craft::$app->getView()->registerJs("$('#{$namespacedId}-field').PodcastEmbedder(" . $jsonVars . ");");
+        Craft::$app->getView()->registerJs(sprintf('$(\'#%s-field\').PodcastEmbedder(', $namespacedId) . $jsonVars . ");");
 
         // Render the input template
         return Craft::$app->getView()->renderTemplate(

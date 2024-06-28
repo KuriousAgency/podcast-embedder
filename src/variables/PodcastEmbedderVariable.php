@@ -15,6 +15,8 @@ use kuriousagency\podcastembedder\PodcastEmbedder;
 use Craft;
 use craft\helpers\Template;
 
+use Twig\Markup;
+
 /**
  * @author    Kurious Agency
  * @package   PodcastEmbedder
@@ -25,41 +27,41 @@ class PodcastEmbedderVariable
     // Public Methods
     // =========================================================================
 
-    public function embed($url, $params = [])
+    public function embed($url, $params = []): Markup
     {
 		return Template::raw(PodcastEmbedder::$plugin->service->embed($url, $params));
 	}
 	
-	public function getEmbedUrl($url, $params = [])
+	public function getEmbedUrl($url, $params = []): Markup
     {
         return Template::raw(PodcastEmbedder::$plugin->service->getEmbedUrl($url, $params));
 	}
 	
-	public function getThumbnail($url) {
+	public function getThumbnail($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getThumbnail($url));
 	}
 	
-	public function getTitle($url) {
+	public function getTitle($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getInfo($url)->title);
 	}
 	
-	public function getDescription($url) {
+	public function getDescription($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getInfo($url)->description);
 	}
 	
-	public function getType($url) {
+	public function getType($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getInfo($url)->type);
 	}
 	
-	public function getAspectRatio($url) {
+	public function getAspectRatio($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getInfo($url)->aspectRatio);
 	}
 	
-	public function getProviderName($url) {
+	public function getProviderName($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getInfo($url)->providerName);
 	}
 	
-	public function getPodcastId($url) {
+	public function getPodcastId($url): Markup {
         return Template::raw(PodcastEmbedder::$plugin->service->getPodcastId($url));
     }
 }
